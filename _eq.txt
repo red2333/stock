@@ -1,0 +1,24 @@
+﻿TOTAL_PARENT_EQUITY                      2,423.96       2,322.65     101.31
+MINORITY_EQUITY                            520.20         511.41       8.79
+TOTAL_EQUITY                             2,944.16       2,834.06     110.10
+TOTAL_ASSETS                             5,021.00       4,837.58     183.42
+TOTAL_LIABILITIES                        2,076.84       2,003.52      73.32
+SHARE_CAPITAL                              152.68         154.90      -2.22
+CAPITAL_RESERVE                            239.90         266.29     -26.39
+SURPLUS_RESERVE                            156.09         156.09       0.00
+UNASSIGN_RPOFIT                          1,915.31       1,741.77     173.54
+UNASSIGN_PROFIT                                 —              —          —
+TREASURY_SHARES                              7.55          23.72     -16.16
+OTHER_COMPREHENSIVE_INCOME                      —              —          —
+TOTAL_OTHER_COMPREHENSIVE_INCOME                —              —          —
+--- all equity-ish fields ---
+CAPITAL_RESERVE                              239.90
+LONG_EQUITY_INVEST                           785.19
+MINORITY_EQUITY                              520.20
+OTHER_EQUITY_INVEST                           51.10
+SHARE_CAPITAL                                152.68
+SURPLUS_RESERVE                              156.09
+TOTAL_EQUITY                                2944.16
+TOTAL_LIAB_EQUITY                           5021.00
+TOTAL_PARENT_EQUITY                         2423.96
+TREASURY_SHARES                                7.55

@@ -1,0 +1,149 @@
+﻿================================================================================
+601138 工业富联 2026-09-30 总资产 5800.17 亿
+-- 资产
+   MONETARYFUNDS                  979.12   16.88%  较年初    -11.0%
+   TRADE_FINASSET_NOTFVTPL          2.32    0.04%  较年初    -17.7%
+   DERIVE_FINASSET                  1.26    0.02%  较年初      0.0%
+   NOTE_ACCOUNTS_RECE            1974.56   34.04%  较年初     78.3%
+   ACCOUNTS_RECE                 1974.55   34.04%  较年初     78.3%
+   PREPAYMENT                       4.61    0.08%  较年初      7.0%
+   INVENTORY                     1889.40   32.57%  较年初     25.2%
+   NONCURRENT_ASSET_1YEAR           0.28    0.00%  较年初    -33.6%
+   OTHER_CURRENT_ASSET             55.86    0.96%  较年初     59.8%
+   TOTAL_CURRENT_ASSETS          5192.57   89.52%  较年初     28.9%
+   OTHER_EQUITY_INVEST              6.34    0.11%  较年初     -5.9%
+   LONG_EQUITY_INVEST              43.13    0.74%  较年初    -19.1%
+   FIXED_ASSET                    248.05    4.28%  较年初      3.2%
+   CIP                            134.30    2.32%  较年初     71.6%
+   USERIGHT_ASSET                  47.40    0.82%  较年初    -15.3%
+   INTANGIBLE_ASSET                11.06    0.19%  较年初     -8.5%
+   GOODWILL                         3.28    0.06%  较年初      0.0%
+   LONG_PREPAID_EXPENSE            70.14    1.21%  较年初     20.1%
+   DEFER_TAX_ASSET                 26.64    0.46%  较年初     49.4%
+   OTHER_NONCURRENT_ASSET          17.06    0.29%  较年初    112.3%
+   TOTAL_NONCURRENT_ASSETS        607.60   10.48%  较年初     13.7%
+   TOTAL_ASSETS                  5800.17  100.00%  较年初     27.1%
+-- 负债
+   SHORT_LOAN                    1229.48   21.20%  较年初     18.0%
+   NOTE_ACCOUNTS_PAYABLE         2206.56   38.04%  较年初     59.9%
+   CONTRACT_LIAB                   29.14    0.50%  较年初     -6.4%
+   PREDICT_LIAB                    53.49    0.92%  较年初     51.3%
+   TOTAL_OTHER_PAYABLE            145.53    2.51%  较年初    -29.4%
+   NONCURRENT_LIAB_1YEAR           16.49    0.28%  较年初      6.4%
+   OTHER_CURRENT_LIAB              26.15    0.45%  较年初     49.3%
+   TOTAL_CURRENT_LIAB            3772.35   65.04%  较年初     34.5%
+   LEASE_LIAB                      37.93    0.65%  较年初    -13.8%
+   DEFER_INCOME                     1.72    0.03%  较年初     -0.8%
+   DEFER_TAX_LIAB                   1.40    0.02%  较年初    -28.5%
+   OTHER_NONCURRENT_LIAB           24.26    0.42%  较年初    507.7%
+   TOTAL_NONCURRENT_LIAB          118.81    2.05%  较年初     36.4%
+   TOTAL_LIABILITIES             3891.16   67.09%  较年初     34.6%
+-- 权益
+   SHARE_CAPITAL                  198.44    3.42%  较年初     -0.1%
+   CAPITAL_RESERVE                283.32    4.88%  较年初     -2.7%
+   SURPLUS_RESERVE                 84.54    1.46%  较年初      0.0%
+   UNASSIGN_RPOFIT               1385.84   23.89%  较年初     24.7%
+   TREASURY_SHARES                 16.21    0.28%  较年初     14.9%
+   MINORITY_EQUITY                  3.27    0.06%  较年初     -2.9%
+   TOTAL_PARENT_EQUITY           1905.75   32.86%  较年初     14.3%
+   TOTAL_EQUITY                  1909.01   32.91%  较年初     14.2%
+   TOTAL_LIAB_EQUITY             5800.17  100.00%  较年初     27.1%
+
+================================================================================
+300308 中际旭创 2026-09-30 总资产 1297.55 亿
+-- 资产
+   MONETARYFUNDS                  535.32   41.26%  较年初    387.2%
+   TRADE_FINASSET_NOTFVTPL         22.80    1.76%  较年初  22659.7%
+   NOTE_ACCOUNTS_RECE             173.63   13.38%  较年初    173.5%
+   ACCOUNTS_RECE                  173.09   13.34%  较年初    175.8%
+   PREPAYMENT                      15.67    1.21%  较年初   1068.4%
+   INVENTORY                      238.78   18.40%  较年初     88.3%
+   OTHER_CURRENT_ASSET             14.67    1.13%  较年初    106.2%
+   TOTAL_CURRENT_ASSETS          1004.96   77.45%  较年初    223.3%
+   LONG_EQUITY_INVEST              30.04    2.32%  较年初    137.9%
+   OTHER_NONCURRENT_FINASSET       10.84    0.84%  较年初     36.3%
+   FIXED_ASSET                    124.55    9.60%  较年初     75.9%
+   CIP                             54.95    4.24%  较年初    286.5%
+   USERIGHT_ASSET                   2.23    0.17%  较年初    112.8%
+   INTANGIBLE_ASSET                 4.38    0.34%  较年初     16.0%
+   DEVELOP_EXPENSE                  1.35    0.10%  较年初    149.7%
+   GOODWILL                        19.39    1.49%  较年初      0.0%
+   LONG_PREPAID_EXPENSE            12.76    0.98%  较年初    130.1%
+   DEFER_TAX_ASSET                 12.56    0.97%  较年初    132.4%
+   OTHER_NONCURRENT_ASSET          19.54    1.51%  较年初   2541.2%
+   TOTAL_NONCURRENT_ASSETS        292.59   22.55%  较年初    106.0%
+   TOTAL_ASSETS                  1297.55  100.00%  较年初    186.5%
+-- 负债
+   SHORT_LOAN                       3.36    0.26%  较年初     11.6%
+   NOTE_ACCOUNTS_PAYABLE          146.63   11.30%  较年初     88.0%
+   CONTRACT_LIAB                    0.11    0.01%  较年初    -57.1%
+   PREDICT_LIAB                     2.45    0.19%  较年初    101.7%
+   TOTAL_OTHER_PAYABLE             56.51    4.36%  较年初    447.6%
+   NONCURRENT_LIAB_1YEAR            8.70    0.67%  较年初     11.0%
+   OTHER_CURRENT_LIAB               0.17    0.01%  较年初   4022.0%
+   TOTAL_CURRENT_LIAB             237.51   18.30%  较年初    105.5%
+   LONG_LOAN                        4.86    0.37%  较年初     -4.7%
+   LEASE_LIAB                       1.64    0.13%  较年初    118.9%
+   LONG_PAYABLE                    50.63    3.90%  较年初    462.4%
+   DEFER_INCOME                     1.97    0.15%  较年初     -7.0%
+   DEFER_TAX_LIAB                   5.35    0.41%  较年初     83.6%
+   TOTAL_NONCURRENT_LIAB           66.89    5.16%  较年初    217.1%
+   TOTAL_LIABILITIES              304.40   23.46%  较年初    122.7%
+-- 权益
+   SHARE_CAPITAL                   11.78    0.91%  较年初      6.0%
+   CAPITAL_RESERVE                580.61   44.75%  较年初    616.2%
+   SURPLUS_RESERVE                  4.73    0.36%  较年初     35.9%
+   UNASSIGN_RPOFIT                398.42   30.71%  较年初     96.8%
+   TREASURY_SHARES                 49.99    3.85%  较年初  10563.4%
+   MINORITY_EQUITY                 49.51    3.82%  较年初    166.8%
+   TOTAL_PARENT_EQUITY            943.63   72.72%  较年初    217.0%
+   TOTAL_EQUITY                   993.14   76.54%  较年初    214.1%
+   TOTAL_LIAB_EQUITY             1297.55  100.00%  较年初    186.5%
+
+================================================================================
+605117 德业股份 2026-09-30 总资产 279.31 亿
+-- 资产
+   MONETARYFUNDS                   61.46   22.00%  较年初     -7.0%
+   TRADE_FINASSET_NOTFVTPL         49.27   17.64%  较年初    183.8%
+   NOTE_ACCOUNTS_RECE              33.06   11.84%  较年初     89.2%
+   ACCOUNTS_RECE                   31.27   11.20%  较年初     84.0%
+   PREPAYMENT                       0.37    0.13%  较年初    -48.1%
+   INVENTORY                       45.49   16.28%  较年初    154.8%
+   NONCURRENT_ASSET_1YEAR           9.58    3.43%  较年初     30.6%
+   OTHER_CURRENT_ASSET             15.52    5.56%  较年初     -8.5%
+   TOTAL_CURRENT_ASSETS           219.84   78.71%  较年初     49.1%
+   LONG_EQUITY_INVEST               1.91    0.68%  较年初    118.2%
+   OTHER_NONCURRENT_FINASSET        0.70    0.25%  较年初      0.0%
+   FIXED_ASSET                     28.39   10.17%  较年初      4.7%
+   CIP                             10.02    3.59%  较年初    185.0%
+   USERIGHT_ASSET                   0.45    0.16%  较年初     53.1%
+   INTANGIBLE_ASSET                 2.91    1.04%  较年初      0.7%
+   LONG_PREPAID_EXPENSE             0.88    0.31%  较年初     45.8%
+   DEFER_TAX_ASSET                  2.37    0.85%  较年初     57.2%
+   OTHER_NONCURRENT_ASSET          11.84    4.24%  较年初    -19.8%
+   TOTAL_NONCURRENT_ASSETS         59.47   21.29%  较年初     15.3%
+   TOTAL_ASSETS                   279.31  100.00%  较年初     40.3%
+-- 负债
+   SHORT_LOAN                      12.57    4.50%  较年初    -62.0%
+   TRADE_FINLIAB_NOTFVTPL           1.13    0.40%  较年初     50.3%
+   NOTE_ACCOUNTS_PAYABLE          125.13   44.80%  较年初    157.3%
+   CONTRACT_LIAB                    9.38    3.36%  较年初     95.4%
+   TOTAL_OTHER_PAYABLE              8.29    2.97%  较年初   7509.1%
+   NONCURRENT_LIAB_1YEAR            0.75    0.27%  较年初    405.6%
+   OTHER_CURRENT_LIAB               0.14    0.05%  较年初    125.8%
+   TOTAL_CURRENT_LIAB             164.32   58.83%  较年初     77.6%
+   LONG_LOAN                        0.88    0.32%  较年初     -0.2%
+   LEASE_LIAB                       0.14    0.05%  较年初      3.8%
+   DEFER_INCOME                     3.65    1.31%  较年初     63.5%
+   TOTAL_NONCURRENT_LIAB            4.69    1.68%  较年初     43.2%
+   TOTAL_LIABILITIES              169.01   60.51%  较年初     76.5%
+-- 权益
+   SHARE_CAPITAL                   12.73    4.56%  较年初     40.1%
+   CAPITAL_RESERVE                 37.11   13.29%  较年初     -6.3%
+   SURPLUS_RESERVE                  4.54    1.63%  较年初      0.0%
+   UNASSIGN_RPOFIT                 55.78   19.97%  较年初     12.0%
+   MINORITY_EQUITY                  0.15    0.05%  较年初    -17.6%
+   TOTAL_PARENT_EQUITY            110.15   39.43%  较年初      6.8%
+   TOTAL_EQUITY                   110.30   39.49%  较年初      6.8%
+   TOTAL_LIAB_EQUITY              279.31  100.00%  较年初     40.3%
+

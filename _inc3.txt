@@ -1,0 +1,63 @@
+﻿========================================================
+601138 工业富联 2026-09-30
+  TOTAL_OPERATE_INCOME            9414.14  100.00%
+  OPERATE_COST                    8747.04   92.91%
+  OPERATE_TAX_ADD                    5.01    0.05%
+  SALE_EXPENSE                      12.76    0.14%
+  MANAGE_EXPENSE                    49.05    0.52%
+  RESEARCH_EXPENSE                  81.73    0.87%
+  FINANCE_EXPENSE                   29.20    0.31%
+  OTHER_INCOME                       2.35    0.03%
+  INVEST_INCOME                     -4.31   -0.05%
+  FAIRVALUE_CHANGE_INCOME            0.76    0.01%
+  CREDIT_IMPAIRMENT_LOSS             0.00    0.00%
+  ASSET_IMPAIRMENT_LOSS              0.00    0.00%
+  OPERATE_PROFIT                   472.31    5.02%
+  NON_OPERATE_INCOME                 0.00    0.00%
+  NON_OPERATE_EXPENSE                0.00    0.00%
+  TOTAL_PROFIT                     472.48    5.02%
+  INCOME_TAX                        68.51    0.73%
+  PARENT_NETPROFIT                 403.75    4.29%
+  MINORITY_INTEREST                  0.22    0.00%
+========================================================
+300308 中际旭创 2026-09-30
+  TOTAL_OPERATE_INCOME             695.47  100.00%
+  OPERATE_COST                     372.81   53.61%
+  OPERATE_TAX_ADD                    2.41    0.35%
+  SALE_EXPENSE                       2.31    0.33%
+  MANAGE_EXPENSE                    11.25    1.62%
+  RESEARCH_EXPENSE                  18.63    2.68%
+  FINANCE_EXPENSE                   11.36    1.63%
+  OTHER_INCOME                       0.30    0.04%
+  INVEST_INCOME                      2.28    0.33%
+  FAIRVALUE_CHANGE_INCOME           -0.49   -0.07%
+  CREDIT_IMPAIRMENT_LOSS             0.00    0.00%
+  ASSET_IMPAIRMENT_LOSS              0.00    0.00%
+  OPERATE_PROFIT                   278.43   40.04%
+  NON_OPERATE_INCOME                 0.00    0.00%
+  NON_OPERATE_EXPENSE                0.00    0.00%
+  TOTAL_PROFIT                     278.38   40.03%
+  INCOME_TAX                        37.42    5.38%
+  PARENT_NETPROFIT                 222.38   31.98%
+  MINORITY_INTEREST                 18.57    2.67%
+========================================================
+605117 德业股份 2026-09-30
+  TOTAL_OPERATE_INCOME             171.80  100.00%
+  OPERATE_COST                     109.17   63.55%
+  OPERATE_TAX_ADD                    1.12    0.65%
+  SALE_EXPENSE                       3.63    2.11%
+  MANAGE_EXPENSE                     3.12    1.81%
+  RESEARCH_EXPENSE                   6.15    3.58%
+  FINANCE_EXPENSE                    1.98    1.15%
+  OTHER_INCOME                       1.65    0.96%
+  INVEST_INCOME                      1.65    0.96%
+  FAIRVALUE_CHANGE_INCOME            0.70    0.41%
+  CREDIT_IMPAIRMENT_LOSS             0.00    0.00%
+  ASSET_IMPAIRMENT_LOSS              0.00    0.00%
+  OPERATE_PROFIT                    49.52   28.83%
+  NON_OPERATE_INCOME                 0.00    0.00%
+  NON_OPERATE_EXPENSE                0.00    0.00%
+  TOTAL_PROFIT                      49.42   28.77%
+  INCOME_TAX                         6.73    3.92%
+  PARENT_NETPROFIT                  42.72   24.87%
+  MINORITY_INTEREST                 -0.03   -0.02%
