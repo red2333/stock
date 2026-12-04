@@ -82,7 +82,12 @@ function Get-Kline([string]$code, [string]$endDate) {
     if ($code.StartsWith('6')) { $prefix = 'sh' }
     elseif ($code -match '^(8|4|920)') { $prefix = 'bj' }
     $sym = "$prefix$code"
-    $resp2 = Get-Json "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=$sym,day,,,320,qfq"
+    $resp2 = $null
+    for ($i = 0; $i -lt 3; $i++) {
+        Start-Sleep -Milliseconds (250 * ($i + 1))
+        $resp2 = Get-Json "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param=$sym,day,,,320,qfq"
+        if ($null -ne $resp2 -and $null -ne $resp2.data -and $null -ne $resp2.data.$sym) { break }
+    }
     if ($null -eq $resp2 -or $null -eq $resp2.data) { return $null }
     $node = $resp2.data.$sym
     if ($null -eq $node) { return $null }
@@ -200,11 +205,16 @@ foreach ($c in $codes) {
     if ($cap -le 0 -or $cap -lt 10000000000) { $turnFloor = 10.0 }
     elseif ($cap -lt 50000000000) { $turnFloor = 5.0 }
     else { $turnFloor = 3.0 }
+    # 缩量涨停豁免：涨幅≥9.9% 且净买力度≥10% 且换手低于原分档门槛 → 门槛降为 1%
+    $origFloor = $turnFloor
+    $limitUp = ($chg -ge 9.9 -and $power -ge 10 -and $turn -lt $origFloor)
+    if ($limitUp) { $turnFloor = 1.0 }
 
     # --- 七步硬过滤（顺序） ---
     $stage = '通过'
     $down = @()
     $tags = @()
+    if ($limitUp) { $tags += '缩量涨停' }
     if ($passiveAll) { $stage = '01上榜原因(被动)' }
     elseif ($net -le 0) { $stage = '02净买方向(<0)' }
     elseif ($turn -lt $turnFloor) { $stage = "03换手率(<$turnFloor%)" }
@@ -228,6 +238,7 @@ foreach ($c in $codes) {
             Chg    = [math]::Round($chg, 2)
             Turn   = [math]::Round($turn, 2)
             TurnFloor = $turnFloor
+            LimitUp = $limitUp
             Net    = $net
             LhbAmt = $lhbAmt
             BuyTot = $buyTot
@@ -258,8 +269,9 @@ foreach ($r in $passed1) {
     $riskHigh = $false
     if ($k) {
         if ($r.Close -lt $k.MA20 -and $r.Close -le ($k.Low20 * 1.10)) { $pos = '低位' }
-        elseif ($r.Close -ge $k.MA20 -and $r.Close -lt ($k.High20 * 0.90)) { $pos = '中位' }
-        else { $pos = '高位' }
+        elseif ($r.Close -ge ($k.High20 * 0.97)) { $pos = '高位' }
+        elseif ($r.Close -ge $k.MA20) { $pos = '中位' }
+        else { $pos = '中位偏弱' }
         $riskHigh = ($pos -eq '高位')
         if ($null -ne $k.Chg50 -and $k.Chg50 -gt 50) { $riskHigh = $true }
         $r | Add-Member -NotePropertyName MA20 -NotePropertyValue ([math]::Round($k.MA20, 2)) -Force
@@ -287,7 +299,7 @@ foreach ($r in $passed1) {
     }
     # 第 7 步：净买入力度（标记，不剔除）
     if ($r.Power -lt 5) { $r.Tags += '弱流入/警惕对倒' }
-    if ($pos -eq '数据缺失') { $r.Tags += '位置数据缺失' }
+    if ($pos -eq '数据缺失') { $r.Tags += '位置数据缺失'; $r.Stage = '06位置数据缺失(不进池)'; $r.Kill = $true }
     [void]$survivors.Add($r)
 }
 
@@ -298,7 +310,7 @@ Write-Output "第二阶段（高位风险）通过: $($alive.Count) 只，淘汰
 # ---------- 5. 两池分类 + 五维基础评分 ----------
 $scored = New-Object System.Collections.ArrayList
 foreach ($r in $alive) {
-    $isA = ($r.Ratio -ge 10 -and $r.Power -gt 10 -and $r.Turn -ge $r.TurnFloor -and $r.Turn -le 30 -and $r.Pos -ne '高位' -and $r.Down.Count -eq 0)
+    $isA = ($r.Ratio -ge 10 -and $r.Power -gt 10 -and $r.Turn -ge $r.TurnFloor -and $r.Turn -le 30 -and $r.Pos -ne '高位' -and $r.Pos -ne '数据缺失' -and $r.Down.Count -eq 0)
     $pool = if ($isA) { 'A' } else { 'B' }
 
     # 五维基础分
@@ -306,7 +318,8 @@ foreach ($r in $alive) {
     if ($r.Ratio -ge 20) { $s2 = 25 } elseif ($r.Ratio -ge 10) { $s2 = 20 } elseif ($r.Ratio -ge 5) { $s2 = 10 } else { $s2 = 0 }
     $hFloor = [math]::Max(15, $r.TurnFloor)
     if ($r.Turn -ge $hFloor -and $r.Turn -le 30) { $s3 = 15 } elseif ($r.Turn -ge $r.TurnFloor -and $r.Turn -lt $hFloor) { $s3 = 10 } elseif ($r.Turn -gt 30 -and $r.Turn -le 35) { $s3 = 8 } else { $s3 = 3 }
-    if ($r.Pos -eq '低位') { $s4 = 15 } elseif ($r.Pos -eq '中位') { $s4 = 10 } else { $s4 = 3 }
+    if ($r.LimitUp -and $r.Turn -lt $hFloor) { $s3 = 10 }   # 缩量涨停：低换手按有效参与计分
+    if ($r.Pos -eq '低位') { $s4 = 15 } elseif ($r.Pos -eq '中位') { $s4 = 10 } elseif ($r.Pos -eq '中位偏弱') { $s4 = 8 } else { $s4 = 3 }
     if ($r.Net -ge 100000000) { $s5 = 10 } elseif ($r.Net -ge 50000000) { $s5 = 7 } else { $s5 = 3 }
     $base = $s1 + $s2 + $s3 + $s4 + $s5
 
@@ -361,11 +374,16 @@ foreach ($r in $alive) {
     if ($sameSeat -ge 1) { $adj += 5 }
     elseif ($d3cnt -ge 3 -and $d3allPos) { $adj += 5 }
 
+    # 三日榜与单日榜分流：三日榜的净买/成交/换手为3日累计口径，力度被平均，降权 -10
+    $boardType = if ($r.Why -match '连续三个交易日|三个交易日') { '三日榜' } else { '单日榜' }
+    $r | Add-Member -NotePropertyName BoardType -NotePropertyValue $boardType -Force
+    if ($boardType -eq '三日榜') { $adj -= 10; $r.Tags += '三日榜' }
+
     # 负向
     if ($lasaCnt -ge 3) { $adj -= 10; $r.Tags += '散户接盘风险'; $forceObserve = $true }
     if ($b1pct -gt 50) { $adj -= 15; $r.Tags += '买一独大(>50%)'; $forceObserve = $true }
     elseif ($b1pct -gt 30) { $adj -= 10; $r.Tags += '买一独大(30-50%)' }
-    if ($null -ne $d3sum -and $d3cnt -ge 2 -and $d3sum -lt 0 -and $r.Net -gt 0) { $adj -= 15; $r.Tags += '对倒嫌疑'; $forceObserve = $true }
+    if ($boardType -eq '单日榜' -and $null -ne $d3sum -and $d3cnt -ge 2 -and $d3sum -lt 0 -and $r.Net -gt 0) { $adj -= 15; $r.Tags += '对倒嫌疑'; $forceObserve = $true }
 
     if ($adj -gt 10) { $adj = 10 }
     if ($adj -lt -20) { $adj = -20 }
@@ -454,7 +472,7 @@ foreach ($r in ($sorted | Select-Object -First $Top)) {
     if ($r.Ratio -ge 10) { $hit += "成交额占比$($r.Ratio)%≥10%" }
     if ($r.Power -gt 10) { $hit += "净买入力度$($r.Power)%>10%" }
     if ($r.Turn -ge ([math]::Max(15, $r.TurnFloor)) -and $r.Turn -le 30) { $hit += "换手率处于$([math]::Max(15, $r.TurnFloor))-30%健康区间" }
-    if ($r.Pos -eq '低位' -or $r.Pos -eq '中位') { $hit += "价格位置$($r.Pos)" }
+    if ($r.Pos -eq '低位' -or $r.Pos -eq '中位' -or $r.Pos -eq '中位偏弱') { $hit += "价格位置$($r.Pos)" }
     if ($r.Net -ge 100000000) { $hit += '净买额≥1亿' }
     if ($r.Adj -gt 0) { $hit += "席位质量正向调整+$($r.Adj)分" }
     $miss = @()
